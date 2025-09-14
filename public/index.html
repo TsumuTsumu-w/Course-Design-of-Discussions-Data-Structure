@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./base-style.css">
+    <link rel="stylesheet" href="./navbar-style.css">
+    <link rel="stylesheet" href="./title-style.css">
+    <link rel="stylesheet" href="./docPage-style.css">
+    <link rel="stylesheet" href="./pstate-style.css">
+    <link rel="stylesheet" href="./documentation-style.css">
+    <link rel="stylesheet" href="./quesPage-style.css">
+    <link rel="stylesheet" href="./question1-style.css">
+    <link rel="stylesheet" href="./list-style.css">
+    <link rel="stylesheet" href="./question2-style.css">
+    <script src="./index-script.js"></script>
+    <script src="./navbar-script.js"></script>
+    <script src="./title-script.js"></script>
+    <script src="./pstate-script.js"></script>
+    <script src="./documentation-script.js"></script>
+    <script src="./question1-script.js"></script>
+    <script src="./sllist-script.js"></script>
+    <script src="./question2-script.js"></script>
+</head>
+<body>
+    <svg id="filter-svg">
+      <defs>
+        <filter id="gooey">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+          <feColorMatrix in="blur" mode="matrix" 
+            values="1 0 0 0 0  
+                    0 1 0 0 0  
+                    0 0 1 0 0  
+                    0 0 0 25 -10" result="gooey"/>
+          <feComposite in="SourceGraphic" in2="gooey" operator="atop"/>
+        </filter>
+      </defs>
+    </svg>
+    
+    <div id="Navbar-content"></div>
+    <div id="Mainarea-content"></div>
+</body>
+</html>

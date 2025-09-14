@@ -1,0 +1,358 @@
+/* 标题页面正文样式 */
+
+:root {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --mask-radius: 150px;
+
+    --gradient-color: linear-gradient(106deg, #048bf9 0, #00f9e5 44%, #3301fc 100%);
+}
+.dark {
+    --gradient-color: linear-gradient(106deg, #aafc89 0, #00f9e5 44%, #2d60ff 100%);
+}
+
+/* 背景界面 */
+.title-bgi-light,
+.title-bgi-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    height: clamp(650px, calc(100vh - var(--navbar-height)), 750px);
+    width: 800px;
+    overflow: hidden;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.title-bgi-light {
+    background-image: url(./images/kamome.png);
+    opacity: 1;
+}
+
+.title-bgi-dark {
+    background-image: url(./images/ao.png);
+    opacity: 0;
+}
+
+body.dark .title-bgi-light {
+    opacity: 0;
+}
+
+body.dark .title-bgi-dark {
+    opacity: 1;
+}
+
+/* 标题文本 */
+.title-text {
+    position: absolute;
+    right: 20px;
+    top: 17%;
+    height: clamp(155px, calc(155px + (100% - 655px) / 3), 175px);
+    width: 570px;
+    cursor: pointer;
+}
+
+.title-box1 {
+    position: absolute;
+    top: 10px;
+    left: 0;
+
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 55px;
+    letter-spacing: 1px;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.title-box2 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    font-family: 'KUNSTLER';
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.text-base {
+    color: var(--text-color);
+    transition: opacity .7s ease;
+}
+
+.text-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: var(--gradient-color);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transition: opacity .7s ease;
+
+    -webkit-mask-image: radial-gradient(circle var(--mask-radius) at var(--mouse-x) var(--mouse-y),
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+
+    mask-image: radial-gradient(circle var(--mask-radius) at var(--mouse-x) var(--mouse-y),
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0) 100%);
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+}
+
+.text-gradient.locked {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+}
+
+.text-base.locked {
+    opacity: 0;
+    transition: opacity 0s ease;
+}
+
+body.dark .text-base.locked {
+    opacity: 1;
+}
+
+/* 快速开始菜单样式 */
+.quikstart-menu {
+    position: absolute;
+    right: 30px;
+    bottom: calc(14% - 10px);
+
+    width: 550px;
+    height: clamp(210px, calc(210px + (100% - 655px) / 1.5), 250px);
+}
+
+.quikstart-title {
+    height: 60px;
+    position: relative;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.start-icon-container {
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.start-icon,
+.defective-circle-icon {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    color: var(--icon-color-hover);
+    width: 30px;
+    height: 30px;
+}
+
+.start-icon {
+    transform: rotate(-90deg);
+    transition: transform .5s ease;
+}
+
+.defective-circle-icon {
+    transform: rotate(-360deg);
+    transition: transform 1s ease;
+}
+
+.quikstart-menu:hover .start-icon {
+    transform: rotate(0deg);
+}
+
+.quikstart-menu:hover .defective-circle-icon {
+    transform: rotate(0deg);
+}
+
+.start-title-text1 {
+    font-family: 'FZFWMaDSTJW-T';
+    font-size: 23px;
+    font-weight: 600;
+
+    padding-left: 10px;
+    padding-right: 8px;
+    color: var(--text-color);
+}
+
+.start-title-text2 {
+    position: relative;
+    top: 4px;
+    font-family: 'KUNSTLER';
+    font-size: 27px;
+    font-weight: 600;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-5px);
+
+    color: var(--text-color);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.quikstart-menu:hover .start-title-text2 {
+    opacity: 1;
+    transform: translateX(0px);
+}
+
+.quikstart-button {
+    position: absolute;
+    font-family: 'FZFWMaDSTJW-T';
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+}
+
+.start-button1 {
+    top: calc(37% + 5px);
+    left: 26%;
+}
+
+.start-button2 {
+    bottom: 20%;
+    left: 20%;
+}
+
+.double-arrow-icon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 7px;
+
+    transition: padding .3s ease;
+}
+
+.double-arrow-icon {
+    color: var(--icon-color);
+    width: 20px;
+    height: 20px;
+
+    transition: transform .5s ease;
+}
+
+.quikstart-button:hover .double-arrow-icon-container {
+    padding-left: 10px;
+    padding-right: 11px;
+}
+
+.quikstart-button:hover .double-arrow-icon {
+    transform: rotate(90deg);
+}
+
+.spark-button > * {
+    z-index: 1;
+}
+.firework-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 1;
+    transform: translate(0, 0);
+    z-index: 0;
+}
+
+/* 渐入渐出动画 */
+.title-text,
+.quikstart-menu {
+    transform: translate(0, 0);
+    opacity: 1;
+    transition: opacity .5s ease, transform .5s ease;
+}
+.title-bgi-light,
+.title-bgi-dark {
+    transform: translate(0, 0);
+}
+
+#Mainarea-content.behind-scene .title-bgi-light,
+#Mainarea-content.behind-scene .title-bgi-dark,
+#Mainarea-content.behind-scene .title-text,
+#Mainarea-content.behind-scene .quikstart-menu {
+    opacity: 0;
+}
+#Mainarea-content.behind-scene .title-bgi-light,
+#Mainarea-content.behind-scene .title-bgi-dark {
+    transform: translateX(-10px);
+}
+#Mainarea-content.behind-scene .title-text {
+    transform: translateY(-10px);
+}
+#Mainarea-content.behind-scene .quikstart-menu {
+    transform: translateY(-20px);
+}
+
+
+.page.leaving  .title-bgi-light,
+.page.leaving  .title-bgi-dark {
+    transform: translateX(-100px);
+    opacity: 0;
+}
+.page.leaving  .title-text,
+.page.leaving  .quikstart-menu {
+    transform: translateX(-500px);
+}
+
+
+.title-text,
+.quikstart-menu { z-index: 2 }
+.mask {
+    display: none;
+}
+.narrow .mask {
+    display: block;
+    width: clamp(600px, calc(600px + (1298px - 100vw) * 0.5), 670px);
+    height: 100%;
+    background-color: var(--bg-color);
+    opacity: 0.5;
+    position: absolute;
+    right: 0;
+    z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 30px 100%);
+    transition: background-color .5s ease;
+}
+
+.pretty-narrow .mask {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    opacity: 0.7;
+    position: absolute;
+    z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transition: background-color .5s ease;
+}
+.pretty-narrow .title-main-area .main-content {
+    overflow: hidden;
+}
+.pretty-narrow .title-bgi-dark,
+.pretty-narrow .title-bgi-light {
+    left: clamp(-100px, calc((670px - 100vw) * -100 / 170), 0px);
+}
+.pretty-narrow .quikstart-menu {
+    right: clamp(0px, calc(30px - (670px - 100vw) * 30 / 170), 30px);
+    width: clamp(480px, calc(550px - (670px - 100vw) * 70 / 170), 550px);
+}
+.pretty-narrow .title-box1 {
+    left: clamp(0px, calc((670px - 100vw) * 120 / 170), 120px);
+    font-size: clamp(45px, calc(55px + (670px - 100vw) * -10 / 170), 55px);
+}
+.pretty-narrow .title-box2 {
+    bottom: clamp(0px, calc((670px - 100vw) * 50 / 170), 50px);
+    font-size: clamp(34px, calc(40px + (670px - 100vw) * -6 / 170), 40px);
+}

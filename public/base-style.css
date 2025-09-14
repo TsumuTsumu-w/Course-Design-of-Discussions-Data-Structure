@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+a,
+button,
+h1,h2,
+input {
+    all: unset;
+    cursor: pointer;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    appearance: textfield;;
+    -moz-appearance: textfield;
+}
+
+@font-face {
+    font-family: 'FZFWMaDSTJW-R';
+    src: url('./font/FZFWMaDSTJW-R/FZFWMaDSTJW-R.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FZFWMaDSTJW-T';
+    src: url('./font/FZFWMaDSTJW-T/FZFWMaDSTJW-T.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'KUNSTLER';
+    src: url('./font/KUNSTLER/KUNSTLER.TTF') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+:root {
+    --bg-color: white;
+    --text-color: #1a1a1a;
+    --text-color-hover: rgba(60, 60, 60, .7);
+    --base-bdc: rgba(60, 60, 60, .12);
+    --bgc-transtime: .5s;
+
+    --icon-color: #767676;
+    --icon-color-hover: #1a1a1a;
+
+    --navbar-font: Quotes, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    --navbar-height: 55px;
+
+    --main-content-font: Quotes, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+.dark {
+    --bg-color: #1a1a1a;
+    --text-color: #e1e1e1;
+    --text-color-hover: #979797;
+    --base-bdc: #3a3a3a;
+
+    --icon-color: #979797;
+    --icon-color-hover: #e1e1e1;
+}
+
+.no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color var(--bgc-transtime), color var(--bgc-transtime);
+}
+
+
+#Mainarea-content {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+
+    font-size: 14px;
+    font-weight: 400;
+    font-family: var(--navbar-font);
+
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--base-bdc);
+    background-color: var(--bg-color);
+    z-index: 1000;
+
+    padding-left: clamp(32px, calc((100% - 1376px) / 2), 130px);
+    padding-right: clamp(32px, calc((100% - 1376px) / 2), 130px);
+
+    transition: border-color var(--bgc-transtime), background-color var(--bgc-transtime), color var(--bgc-transtime);
+}
+
+.main-area {
+    flex: 1;
+    margin-top: var(--navbar-height);
+    display: flex;
+    min-height: calc(100vh - var(--navbar-height));
+    padding-left: clamp(32px, calc((100% - 1376px) / 2), 130px);
+    padding-right: clamp(32px, calc((100% - 1376px) / 2), 130px);
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    min-height: 650px;
+
+    font-size: 16px;
+    font-weight: 400;
+    font-family: var(--main-content-font);
+
+    margin-top: clamp(0px, calc((100vh - var(--navbar-height) - 750px) / 2), 100px);
+    margin-bottom: clamp(0px, calc((100vh - var(--navbar-height) - 750px) / 2), 100px);
+
+    transition: width .3s ease, background-color var(--bgc-transtime), color var(--bgc-transtime);
+}
+
+.sidebar {
+    max-width: 0px;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+    opacity: 0;
+    background-color: var(--bg-color);
+    position: relative;
+    z-index: 0;
+    transition: max-width .3s ease, opacity .2s ease, background-color var(--bgc-transtime), color var(--bgc-transtime);
+}
+
+body.sidebar-left-showing .sidebar {
+    max-width: 250px;
+    opacity: 1;
+}
+
+.sidebar-left {
+    border-right: 1px solid var(--base-bdc);
+    box-shadow: 2px 0px 2px var(--base-bdc);
+}
+
+.sidebar-content-container {
+    position: relative;
+    width: 250px;
+    height: 100%;
+}
+
+
+/* 滚动条 */
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+.sidebar:hover {
+    scrollbar-width: auto;
+    scrollbar-color: var(--text-color-hover) var(--bg-color);
+}
+.main-content {
+    scrollbar-width: auto;
+    scrollbar-color: var(--text-color-hover) var(--bg-color);
+}
+
+
+/* 页面跳转 */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    border: none;
+    background-color: var(--bg-color);
+    opacity: 1;
+    transition: transform .8s ease, opacity .5s ease;
+}
+.page.toEnter {
+    transform: translateX(100vw);
+    border-left: 2px solid var(--base-bdc);
+}
+.page.entering {
+    transform: translateX(0);
+}
+.page.leaving {
+    transform: translateX(-100px);
+    transition: transform .8s ease, opacity .5s ease !important;
+}
+.page.toEnter2 {
+    transform: translateY(-100vh);
+    border-bottom: 2px solid var(--base-bdc);
+    z-index: 0;
+    opacity: 0;
+}
+.page.entering2 {
+    transform: translateY(0);
+    opacity: 1;
+}
+.page.leaving2 {
+    z-index: 1;
+    background-color: transparent !important;
+}
+.page.leaving2 .main-area {
+    background-color: transparent !important;
+}
+.page.leaving2 .sidebar-left {
+    transform: translateX(-50vw);
+    opacity: 0;
+    transition: transform .8s ease, opacity .5s ease !important;
+}
+.page.leaving2 .main-content {
+    transform: translateX(80vw);
+    opacity: 0;
+    transition: transform .8s ease, opacity .5s ease !important;
+}
+.page.toEnter3 {
+    transform: translateY(100vh);
+    opacity: 0;
+    border-top: 2px solid var(--base-bdc);
+}
+.page.entering3 {
+    transform: translateY(0);
+    opacity: 1;
+}
+.page.page.leaving3 {
+    transform: translateY(-100vh);
+    opacity: 0;
+    transition: transform .7s ease, opacity .5s ease !important;
+}
+.page.fully-leaving {
+    transform: translateX(-50vw);
+    opacity: 0;
+    transition: transform .8s ease, opacity .5s ease !important;
+}
+
+
+.narrow .sidebar,
+.pretty-narrow .sidebar {
+    z-index: 2;
+    position: absolute;
+    background-color: var(--bg-color);
+    pointer-events: none;
+}
+.narrow.sidebar-left-showing .sidebar,
+.pretty-narrow.sidebar-left-showing .sidebar {
+    pointer-events: all;
+}
+.pretty-narrow .main-area {
+    padding-left: 5px;
+    padding-right: 0px;
+}
+.pretty-narrow .main-content .doc-content {
+    padding-left: 7px;
+    padding-right: 7px;
+}

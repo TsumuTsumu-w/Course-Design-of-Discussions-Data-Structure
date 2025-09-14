@@ -1,0 +1,370 @@
+/* 文档页面侧边栏效果控件、索引，以及正文部分格式 */
+
+.main-area.docPage {
+    background-color: var(--bg-color);
+    transition: background-color var(--bgc-transtime), color var(--bgc-transtime), border-color var(--bgc-transtime);
+}
+
+/* 侧边栏格式 */
+.docPage .sidebar {
+    transition: max-width .3s ease, opacity .2s ease, background-color var(--bgc-transtime), color var(--bgc-transtime);
+    overflow-y: auto;
+}
+
+.docPage .sidebar-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-top: 20px;
+    z-index: 1;
+
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    color: var(--text-color-hover);
+}
+
+/* 效果控件菜单格式 */
+.effectCtrl-menu {
+    display: flex;
+    flex-direction: column;
+    margin-right: 40px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--base-bdc);
+}
+.effectCtrl-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 26px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.effectCtrl-wrapper-text {
+    color: var(--text-color-hover);
+    position: absolute;
+    font-size: 14px;
+    left: 5px;
+    transition: color .25s ease;
+}
+.effectCtrl-wrapper:hover .effectCtrl-wrapper-text {
+    color: var(--text-color);
+}
+.effectCtrl-wrapper-icon {
+    color: var(--icon-color);
+    position: absolute;
+    right: 0px;
+    bottom: 6px;
+    width: 12px;
+    height: 12px;
+    transform: rotate(180deg);
+    transition: color .25s ease, transform .25s ease;
+}
+.effectCtrl-wrapper:hover .effectCtrl-wrapper-icon {
+    color: var(--icon-color-hover);
+}
+.effectCtrl-menu.hide .effectCtrl-wrapper-icon {
+    transform: rotate(0deg);
+}
+
+.effectCtrl-content {
+    padding-top: 6px;
+    padding-left: 4px;
+    margin-bottom: 2px;
+    display: flex;
+    max-height: 200px;
+    overflow: hidden;
+    opacity: 1;
+    transition: max-height .5s ease, opacity .7s ease;
+}
+.effectCtrl-menu.hide .effectCtrl-content {
+    max-height: 0px;
+    opacity: 0;
+}
+
+.effectCtrl-button {
+    height: 33px;
+    width: 33px;
+    margin: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--icon-color);
+    cursor: pointer;
+    transition: border-color .3s ease;
+}
+.effectCtrl-button-icon {
+    height: 24px;
+    width: 24px;
+    color: var(--icon-color);
+    transition: color .3s ease;
+}
+
+/* 索引格式 */
+.index-title {
+    height: 65px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-top: 7px;
+    padding-bottom: 2px;
+}
+.index-title-text1 {
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    font-size: 25px;
+    padding-left: 5px;
+    padding-right: 17px;
+    color: var(--text-color);
+}
+.index-title-text2 {
+    font-family: 'KUNSTLER';
+    font-weight: 600;
+    font-size: 30px;
+    padding-top: 6px;
+    color: var(--text-color);
+}
+
+.index-menu {
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    padding-left: 5px;
+    padding-right: 5px;
+    color: var(--text-color);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.index-menu .h1-link {
+    position: relative;
+    min-height: 26px;
+    font-size: 19px;
+    color: var(--text-color-hover);
+    margin-left: 5px;
+    padding-bottom: 6px;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    transition: color .4s ease;
+}
+.index-menu .h1-link .index-arrow-icon {
+    height: 14px;
+    width: 14px;
+    transform: rotate(0deg);
+    color: var(--text-color-hover);
+    margin-right: 6px;
+    transition: transform .4s ease, margin-right .4s ease, color .5s ease;
+}
+.h1-link:hover {
+    color: var(--text-color);
+}
+.h1-link:hover .index-arrow-icon {
+    transform: rotate(90deg);
+    color: var(--text-color);
+    margin-right: 10px;
+}
+.h1-link.h1-browsing {
+    color: var(--text-color);
+}
+.h1-link.h1-browsing .index-arrow-icon {
+    transform: rotate(180deg);
+    color: var(--text-color);
+    margin-right: 10px;
+}
+.h1-link.h1-browsing:hover .index-arrow-icon {
+    transform: rotate(180deg);
+}
+.h1-link::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 0px;
+    height: 1px;
+    background-color: var(--base-bdc);
+    opacity: 0;
+    width: 0;
+
+    transition: width 0.4s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.h1-link.h1-browsing::after {
+    width: 55%;
+    opacity: 1;
+}
+
+.index-menu .h2-link {
+    min-height: 20px;
+    font-size: 15px;
+    color: var(--text-color-hover);
+    margin-left: 5px;
+    padding-bottom: 6px;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    transition: color .4s ease;
+}
+.h2-link:hover {
+    color: var(--text-color);
+}
+.h2-link.h2-browsing {
+    color: var(--text-color-browsing);
+}
+
+.outline-marker {
+    position: absolute;
+    left: 0px;
+    width: 4px;
+    height: 20px;
+    background: var(--text-color-browsing);
+    border-radius: 2px;
+    opacity: 0;
+    transition: top 0.3s ease-in, opacity 0.3s ease;
+}
+
+
+/* 正文内容格式 */
+.docPage .main-content {
+    display: flex;
+    justify-content: center;
+}
+.main-content .doc-content {
+    padding-top: 50px;
+    height: calc(100vh - var(--navbar-height) - clamp(0px, calc((100vh - var(--navbar-height) - 750px)), 200px));
+    width: clamp(900px, calc(100vw - 316px), 1000px);
+    padding: 0 32px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity .5s ease, transform .5s ease;
+}
+.doc-content p,
+.pstate-page p {
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-color);
+    padding-bottom: 20px;
+}
+
+.doc-content .content-title {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+}
+.doc-content .content-title-text1 {
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 35px;
+    color: var(--text-color);
+    padding-right: 10px;
+}
+.doc-content .content-title-text2 {
+    font-family: 'KUNSTLER';
+    font-size: 30px;
+    color: var(--text-color);
+    transform: translateY(3px);
+}
+.doc-content p.doc-desc {
+    padding-bottom: 20px;
+}
+
+.doc-content h1 {
+    width: 100%;
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 29px;
+    color: var(--text-color);
+    padding-top: 20px;
+    padding-bottom: 10px;
+    border-top: 1.5px solid var(--base-bdc);
+    transition: all .5s ease;
+}
+.doc-content .h1-desc {
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 20px;
+    color: var(--text-color-hover);
+    padding-left: 10px;
+    padding-bottom: 10px;
+}
+
+.doc-content h2,
+.pstate-page h2 {
+    width: 100%;
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 24px;
+    color: var(--text-color);
+    padding-top: 20px;
+    padding-bottom: 25px;
+    transition: all .5s ease;
+}
+.doc-content h1.browsing,
+.doc-content h2.browsing {
+    color: var(--text-color-browsing);
+}
+
+/* 插图 */
+.illustrations {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+.illustration-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    width: 300px;
+    flex-shrink: 0;
+    margin-bottom: 7px;
+}
+.illustration-text {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    height: 20px;
+    width: 100%;
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-color-hover);
+}
+.illustration-container .illustration-dark {
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    height: calc(100% - 20px);
+    width: 100%;
+    opacity: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: opacity .5s ease;
+}
+.illustration-container .illustration-light {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    height: calc(100% - 20px);
+    width: 100%;
+    opacity: 1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: opacity .5s ease;
+}
+body.dark .illustration-container .illustration-dark {
+    opacity: 1;
+}
+body.dark .illustration-container .illustration-light {
+    opacity: 0;
+}

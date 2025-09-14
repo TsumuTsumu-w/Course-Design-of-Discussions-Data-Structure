@@ -1,0 +1,222 @@
+/* 说明文档页面样式 */
+
+:root {
+    --bs-bgc: #f1f1f1;
+    --bs-shadow: inset 0px 1px 4px rgba(0, 0, 0, .4);
+    --bs-color: #969696;
+    --bs-shadow-hover: inset 0px 1px 2px rgba(0, 0, 0, .3);
+    --bs-color-hover: #767676;
+    --text-color-browsing: #42b883;
+}
+.lit {
+    --bs-bgc: transparent;
+    --bs-shadow: none;
+    --bs-color: #1a1a1a;
+    --bs-shadow-hover: none;
+    --bs-color-hover: #1a1a1a;
+}
+.dark {
+    --bs-bgc: #2f2f2f;
+    --bs-shadow: inset 0px 1px 5px rgba(0, 0, 0, 1);
+    --bs-color: #5f5f5f;
+    --bs-shadow-hover: inset 0px 1px 2px rgba(0, 0, 0, .6);
+    --bs-color-hover: #979797;
+}
+.dark .lit {
+    --bs-bgc: transparent;
+    --bs-shadow: none;
+    --bs-color: #e1e1e1;
+    --bs-shadow-hover: none;
+    --bs-color-hover: #e1e1e1;
+}
+
+.rain-stage {
+    position: fixed;
+    z-index: 0;
+    left: calc(clamp(32px, calc((100% - 1376px) / 2), 130px) - 27px);
+    width: 277px;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+    filter: none;
+}
+.rain-mask {
+    position: fixed;
+    z-index: 1;
+    bottom: 0px;
+    left: calc(clamp(32px, calc((100% - 1376px) / 2), 130px) - 27px);
+    width: 277px;
+    height: calc(100vh - 146px);
+    overflow: hidden;
+    background-color: var(--bg-color);
+    filter: none;
+    transition: background-color .5s ease;
+}
+.drop-group {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    filter: url(#gooey);
+    transition: height .2s ease, width .2s ease;
+}
+.bar {
+    position: absolute;
+    top: -10px;
+    height: 10px;
+    border-radius: 6px;
+    transition: opacity .3s;
+}
+.drop {
+    position: absolute;
+    border-radius: 50%;
+    transition: height .2s ease, opacity .4s ease;
+}
+.lower-bar {
+    position: absolute;
+    top: 93px;
+    height: 10px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: width .5s ease, transform .5s ease;
+}
+svg#filter-svg { position: absolute; width: 0; height: 0; }
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0.8;
+    pointer-events: none;
+    will-change: width, height, opacity;
+    box-sizing: border-box;
+}
+
+
+/*雨滴开关按钮样式*/
+.rain-switch-button .effectCtrl-button-icon {
+    transition: transform .3s ease, color .3s ease;
+}
+.rain-switch-button .effectCtrl-button-icon .inner-liquid {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.rain-switch-button.lit .effectCtrl-button-icon .inner-liquid {
+    opacity: 1;
+}
+.rain-switch-button {
+    background-color: var(--bs-bgc);
+    box-shadow: var(--bs-shadow);
+    border-color: var(--bs-color);
+    transition: all .3s ease;
+}
+.rain-switch-button .effectCtrl-button-icon {
+    color: var(--bs-color);
+}
+.rain-switch-button:hover {
+    border-color: var(--bs-color-hover);
+    box-shadow: var(--bs-shadow-hover);
+}
+.rain-switch-button:hover .effectCtrl-button-icon {
+    color: var(--bs-color-hover);
+}
+
+/*雨滴清除按钮样式*/
+.rain-clear-button .effectCtrl-button-icon {
+    transform: rotate(0deg);
+    transition: color .3s ease, transform .3s ease;
+}
+.rain-clear-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.rain-clear-button:hover .effectCtrl-button-icon {
+    padding-top: 2px;
+    transform: rotate(-45deg);
+    color: var(--icon-color-hover);
+}
+
+/*雨滴倾盆按钮样式*/
+.rain-pour-icon-container {
+    color: var(--icon-color);
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.rain-pour-icon-container .cloud-icon {
+    position: absolute;
+    top: 2px;
+    height: 26px;
+    width: 26px;
+    transition: color .3s ease;
+}
+.rain-pour-icon-container .drop-normal-icon {
+    position: absolute;
+    opacity: 1;
+    top: 3px;
+    height: 26px;
+    width: 26px;
+    transition: color .3s ease, transform .3s ease, opacity .3s ease;
+}
+.rain-pour-icon-container .drop-pour-icon {
+    position: absolute;
+    opacity: 0;
+    top: 3px;
+    height: 26px;
+    width: 26px;
+    transition: color .3s ease, opacity .3s ease;
+}
+.rain-pour-button.pour .drop-normal-icon {
+    opacity: 0;
+}
+.rain-pour-button.pour .drop-pour-icon {
+    opacity: 1;
+}
+.rain-switch-button.lit ~ .rain-pour-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.rain-switch-button.lit ~ .rain-pour-button:hover .rain-pour-icon-container {
+    padding-top: 0.5px;
+    padding-bottom: 0.5px;
+    color: var(--icon-color-hover);
+}
+
+/*雨滴暂停按钮样式*/
+.rain-pause-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rain-pause-icon-container .pause-icon,
+.rain-pause-icon-container .move-icon {
+    position: absolute;
+    height: 36px;
+    width: 36px;
+    transform: rotate(90deg);
+    transition: color .3s ease, opacity .3s ease, transform .3s ease;
+}
+.rain-pause-icon-container .pause-icon {
+    opacity: 1;
+}
+.rain-pause-icon-container .move-icon {
+    opacity: 0;
+}
+.rain-switch-button.lit ~ .rain-pause-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.rain-switch-button.lit ~ .rain-pause-button:hover .effectCtrl-button-icon {
+    color: var(--icon-color-hover);
+}
+.rain-pause-button.pause .pause-icon {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+.rain-pause-button.pause .move-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+
+.pretty-narrow .rain-mask { width: 247px; }

@@ -1,0 +1,207 @@
+/* 问题描述页面样式 */
+
+:root {
+    --bs-bgc: #f1f1f1;
+    --bs-shadow: inset 0px 1px 4px rgba(0, 0, 0, .4);
+    --bs-color: #969696;
+    --bs-lb-color: transparent;
+    --bs-shadow-hover: inset 0px 1px 2px rgba(0, 0, 0, .3);
+    --bs-color-hover: #767676;
+    --text-color-browsing: #42b883;
+}
+.lit {
+    --bs-bgc: transparent;
+    --bs-shadow: none;
+    --bs-color: #1a1a1a;
+    --bs-lb-color: #f4ea2a;
+    --bs-shadow-hover: none;
+    --bs-color-hover: #1a1a1a;
+}
+.dark {
+    --bs-bgc: #2f2f2f;
+    --bs-shadow: inset 0px 1px 5px rgba(0, 0, 0, 1);
+    --bs-color: #5f5f5f;
+    --bs-lb-color: transparent;
+    --bs-shadow-hover: inset 0px 1px 2px rgba(0, 0, 0, .6);
+    --bs-color-hover: #979797;
+}
+.dark .lit {
+    --bs-bgc: transparent;
+    --bs-shadow: none;
+    --bs-color: #e1e1e1;
+    --bs-lb-color: #2582ec;
+    --bs-shadow-hover: none;
+    --bs-color-hover: #e1e1e1;
+}
+
+.bubbles-bg {
+    position: fixed;
+    z-index: 0;
+    left: calc(clamp(32px, calc((100% - 1376px) / 2), 130px) - 27px);
+    width: 277px;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    filter: blur(2px);
+    will-change: transform, opacity;
+    transition: opacity .3s ease, background .3s ease;
+}
+
+
+/*气泡背景启动按钮样式*/
+.bubble-switch-button {
+    background-color: var(--bs-bgc);
+    box-shadow: var(--bs-shadow);
+    border-color: var(--bs-color);
+    transition: all .3s ease;
+}
+.bubble-switch-button .effectCtrl-button-icon {
+    color: var(--bs-color);
+}
+.bubble-switch-button .lightbulb {
+    color: var(--bs-lb-color);
+    transition: color .5s ease;
+}
+.bubble-switch-button:hover {
+    border-color: var(--bs-color-hover);
+    box-shadow: var(--bs-shadow-hover);
+}
+.bubble-switch-button:hover .effectCtrl-button-icon {
+    color: var(--bs-color-hover);
+}
+/*气泡背景清除按钮样式*/
+.bubble-clear-button .effectCtrl-button-icon {
+    transform: rotate(0deg);
+    transition: color .3s ease, transform .3s ease;
+}
+.bubble-clear-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.bubble-clear-button:hover .effectCtrl-button-icon {
+    padding-top: 2px;
+    transform: rotate(-45deg);
+    color: var(--icon-color-hover);
+}
+/*气泡背景变色按钮样式*/
+.bubble-color-button .effectCtrl-button-icon {
+    transform: rotate(-20deg);
+    transition: color .3s ease, transform .3s ease;
+}
+.bubble-switch-button.lit ~ .bubble-color-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.bubble-switch-button.lit ~ .bubble-color-button:hover .effectCtrl-button-icon {
+    padding-top: 0.5px;
+    padding-bottom: 0.5px;
+    color: var(--icon-color-hover);
+    transform: rotate(20deg);
+}
+/*气泡背景暂停按钮样式*/
+.bubble-pause-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bubble-pause-icon-container .pause-icon,
+.bubble-pause-icon-container .move-icon {
+    position: absolute;
+    height: 36px;
+    width: 36px;
+    transform: rotate(90deg);
+    transition: color .3s ease, opacity .3s ease, transform .3s ease;
+}
+.bubble-pause-icon-container .pause-icon {
+    opacity: 1;
+}
+.bubble-pause-icon-container .move-icon {
+    opacity: 0;
+}
+.bubble-switch-button.lit ~ .bubble-pause-button:hover {
+    border-color: var(--icon-color-hover);
+}
+.bubble-switch-button.lit ~ .bubble-pause-button:hover .effectCtrl-button-icon {
+    color: var(--icon-color-hover);
+}
+.bubble-pause-button.pause .pause-icon {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+.bubble-pause-button.pause .move-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+
+
+.doc-content .start-button {
+    display: flex;
+    min-height: 36px;
+    padding-left: 5px;
+    padding-top: 10px;
+    padding-bottom: 50px;
+    align-items: center;
+    cursor: pointer;
+}
+.doc-content .start-button .start-button-icon-container {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--icon-color-hover);
+}
+.doc-content .start-button .start-icon {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    color: var(--icon-color-hover);
+    transform: rotate(-90deg);
+    z-index: 1;
+    transition: all .5s ease;
+}
+.doc-content .start-button .defective-circle-icon {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    color: var(--icon-color-hover);
+    transform: rotate(0deg);
+    z-index: 0;
+    transition: all .5s ease;
+}
+.doc-content .start-button .start-button-text {
+    font-family: 'FZFWMaDSTJW-R', 'SimSun';
+    font-size: 20px;
+    color: var(--text-color-hover);
+    padding-left: 10px;
+    transition: all .5s ease;
+}
+.start-button:hover .start-icon {
+    transform: rotate(0deg);
+}
+.start-button:hover .defective-circle-icon {
+    transform: rotate(360deg);
+}
+.start-button:hover .start-button-text {
+    color: var(--text-color);
+}
+
+
+/* 渐入渐出动画 */
+.pstate-main-area.page.leaving .sidebar-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: opacity .5s ease, transform .5s ease !important;
+}
+.pstate-main-area.page.leaving .main-content {
+    opacity: 0;
+    transition: opacity .5s ease, transform .5s ease !important;
+}
+
+
+.pretty-narrow .bubbles-bg { width: 247px; }

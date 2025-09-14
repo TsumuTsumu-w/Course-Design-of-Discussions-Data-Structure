@@ -1,0 +1,289 @@
+.main-area.quesPage .main-content .canvas {
+    overflow: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.canvas .list {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    max-width: 150px;
+    width: 150px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow-x: visible;
+    opacity: 1;
+    margin: auto auto;
+    transition: max-width .4s ease, opacity .7s ease, margin .5s ease;
+}
+.canvas .list.toEnter {
+    max-width: 0;
+    margin: 0;
+}
+
+.node-container {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 50px;
+    opacity: 1;
+    transition: max-height .3s ease, opacity .3s ease;
+    overflow: visible;
+    position: relative;  
+}
+.node-container.toEnter {
+    max-height: 0;
+    opacity: 0;
+}
+
+.node {
+    display: flex;
+    flex-direction: row;
+    border: 2px solid var(--text-color-hover);
+    width: 120px;
+    height: 30px;
+    color: var(--text-color-hover);
+    transition: color .5s ease, border-color .5s ease;
+    cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+.node .data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    font-family: 'FZFWMaDSTJW-T';
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid var(--text-color-hover);
+    transition: color .5s ease, border-color .5s ease;
+}
+.node .prev-pointer {
+    flex: 0;
+    border-right: none;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: color .5s ease, border-color .5s ease;
+}
+.node .next-pointer {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: color .5s ease, border-color .5s ease;
+}
+
+.node .next-pointer .icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: calc(-100% + 2px);
+}
+.node .next-pointer::after {
+    display: block;
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: calc(100% + 4px);
+    bottom: 50%;
+    background-color: var(--text-color-hover);
+    transition: background-color .5s ease;
+}
+
+.node.head,
+.node.end { border: none; }
+.node.end { pointer-events: none; }
+.node.head .prev-pointer,
+.node.end .prev-pointer {
+    border: none;
+}
+.node.head .data,
+.node.end .data {
+    border: none;
+    opacity: 0;
+}
+.node.head .next-pointer .icon {
+    top: calc(-100% + 6px);
+}
+.node.head .next-pointer::after {
+    height: calc(100% - 10px);
+    bottom: calc(50% + 12px);
+}
+.node.head .next-pointer .list-name { position: absolute; }
+.node.end .next-pointer .icon { display: none; }
+.node.end .next-pointer::after { display: none; }
+.node.end .next-pointer .null { position: absolute; bottom: 0; }
+
+.node.em {
+    border-color: var(--text-color-browsing);
+    color: var(--text-color-browsing);
+}
+.node.em .prev-pointer,
+.node.em .data {
+    border-color: var(--text-color-browsing);
+}
+.node.em .next-pointer::after {
+    background-color: var(--text-color-browsing);
+}
+.node.head.em {
+    color: var(--text-color-hover);
+}
+.node.head.em .next-pointer::after {
+    background-color: var(--text-color-browsing);
+}
+.node.head.em .next-pointer {
+    color: var(--text-color-browsing);
+}
+
+
+.circular-linked .node .next-pointer .icon { display: none; }
+.node .next-pointer .circular-icon { display: none; }
+.circular-linked .node .next-pointer .circular-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: calc(100% - 1px);
+    color: var(--text-color-hover) !important;
+    opacity: 1;
+    transition: color .5s ease, opacity .5s ease;
+}
+.circular-linked .node .next-pointer::after {
+    opacity: 1;
+    transition: color .5s ease, opacity .5s ease;
+}
+.circular-linked .node.em .next-pointer::after { background-color: var(--text-color-hover); }
+.circular-linked .node.em .next-pointer .circular-icon { color: var(--text-color-hover); }
+
+.circular-linked .node.end .next-pointer .null { display: none; }
+.circular-linked .node.end .data,
+.circular-linked .node.head .data { opacity: 1; transition: opacity .5s ease; }
+.node .data::after {
+    pointer-events: none;
+    display: none;
+}
+.circular-linked .node.end .data::after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 115px;
+    height: 2px;
+    background-color: var(--text-color-hover);
+    bottom: 5px;
+    left: 5px;
+    transition: background-color .5s ease;
+}
+.circular-linked .node .prev-pointer {
+    position: unset;
+}
+.node .prev-pointer::before { display: none; }
+.circular-linked .node .prev-pointer::before {
+    content: "";
+    opacity: 1;
+    display: block;
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color: var(--text-color-hover);
+    left: 4px;
+    bottom: 0px;
+    pointer-events: none;
+    transition: background-color .5s ease, opacity .5s ease;
+}
+.circular-linked .node.end .prev-pointer::before { height: 5px; }
+.circular-linked .node.head .prev-pointer::before { height: 7px; top: 0px; }
+.circular-linked .node.head .data::after { 
+    content: "";
+    display: block;
+    position: absolute;
+    width: 60px;
+    height: 2px;
+    background-color: var(--text-color-hover);
+    top: 5px;
+    left: 5px;
+    opacity: 1;
+    transition: background-color .5s ease, opacity .5s ease;
+}
+.node .data::before {
+    display: none;
+}
+.circular-linked .node.head .data::before {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 2px;
+    height: 13px;
+    background-color: var(--text-color-hover);
+    left: 64px;
+    bottom: calc(100% - 7px);
+    pointer-events: none;
+    transition: background-color .5s ease;
+}
+.node .data .icon {
+    display: none;
+}
+.circular-linked .node .data .icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    left: 55px;
+    bottom: calc(100% - 7px);
+}
+
+.circular-linked .void .node .data { opacity: 0; }
+.circular-linked .void .node .prev-pointer::before { opacity: 0; }
+.circular-linked .void .node .next-pointer::after { opacity: 0; }
+
+.double-linked .node .prev-pointer {
+    flex: 1;
+    border-right: 2px solid var(--text-color-hover);
+}
+.double-linked .node.end .prev-pointer,
+.double-linked .node.head .prev-pointer { border-right: none; }
+.double-linked .node.em .prev-pointer { border-color: var(--text-color-browsing); }
+
+.node .prev-pointer .null { display: none; }
+.double-linked .node .prev-pointer .null { 
+    display: block; 
+    position: absolute;
+    transform: translateY(-1px);
+}
+
+.node .prev-pointer .icon { display: none; }
+.double-linked .node .prev-pointer .icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: calc(100% + 4px);
+    transform: rotate(180deg);
+}
+
+.node .prev-pointer::after { display: none; }
+.double-linked .node .prev-pointer::after {
+    display: block;
+    position: absolute;
+    content: "";
+    width: 2px;
+    height: calc(100% + 4px);
+    top: calc(50% + 1px);
+    background-color: var(--text-color-hover);
+}
+.double-linked .node.em .prev-pointer::after { background-color: var(--text-color-browsing); }
+.double-linked .node.head .prev-pointer::after,
+.double-linked .node.end .prev-pointer::after { display: none; }

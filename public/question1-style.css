@@ -1,0 +1,177 @@
+@keyframes swing {
+    0% { transform: rotate(0); }
+    33% { transform: rotate(20deg); }
+    66% { transform: rotate(-20deg); }
+    100% { transform: rotate(0); }
+}
+
+@keyframes spring {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+    100% { transform: translateY(0); }
+}
+
+#edit-tab .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.subQues-select-container {
+    padding-bottom: 7px;
+}
+.subQues-select-container .subQues-button {
+    padding-top: 5px;
+    padding-bottom: 7px;
+    cursor: pointer;
+    transition: background-color .5s ease, color .5s ease, opacity .5s ease;
+}
+
+.subQues-select-container .subQues-button .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--icon-color);
+    transition: color .5s ease;
+}
+.subQues-select-container .subQues-button .icon .select-item {
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+.subQues-select-container .subQues-button p {
+    color: var(--text-color-hover);
+    padding-left: 7px;
+    font-size: 15px;
+    transition: color .5s ease;
+}
+.subQues-select-container .subQues-button:hover .icon,
+.subQues-select-container .subQues-button.active .icon {
+    color: var(--icon-color-hover);
+}
+.subQues-select-container .subQues-button:hover p,
+.subQues-select-container .subQues-button.active p {
+    color: var(--text-color);
+}
+.subQues-select-container .subQues-button.active .icon .select-item {
+    opacity: 1;
+}
+
+.bottom-panel .panel .content .node-switch-container {
+    display: flex;
+    align-items: center;
+}
+.bottom-panel .panel .content .node-switch-container .text1,
+.bottom-panel .panel .content .node-switch-container .text2 {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    transition: color .3s ease;
+}
+.bottom-panel .panel .content .node-switch-container .text1,
+.bottom-panel .panel .content .node-switch-container.switched .text2 { color: var(--panel-color); }
+.bottom-panel .panel .content .node-switch-container.switched .text1,
+.bottom-panel .panel .content .node-switch-container .text2 { color: var(--input-bdc-focus); }
+.bottom-panel .panel .content .node-switch-container .text1 { padding-right: 7px; }
+.bottom-panel .panel .content .node-switch-container .text2 { padding-left: 7px; padding-right: 10px; }
+
+.bottom-panel .panel .content .node-switch-container .node-switch {
+    width: 38px;
+    height: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--input-bdc);
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-color: var(--input-bdc);;
+    transition: border .3s ease, background-color .3s ease;
+}
+.bottom-panel .panel .content .node-switch-container .node-switch:hover {
+    border: 2px solid var(--input-bdc-focus);
+}
+.bottom-panel .panel .content .node-switch-container .node-switch .node-switch-item {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--panel-bgc);
+    transform: translateX(0);
+    transition: transform .5s ease, background-color .5s ease;
+}
+
+.bottom-panel .panel .content .node-switch-container.switched .node-switch { background-color: var(--input-bdc-focus); border: 2px solid var(--input-bdc-focus); }
+.bottom-panel .panel .content .node-switch-container.switched .node-switch .node-switch-item { transform: translateX(18px); }
+
+.bottom-panel .panel .content .node-switch-container ~ .new-node { color: var(--input-bdc-focus);  }
+.bottom-panel .panel .content .node-switch-container ~ .new-node #new-node-gen { pointer-events: none; width: 180px; }
+.bottom-panel .panel .content .node-switch-container.switched ~ .new-node { color: var(--panel-color);  }
+.bottom-panel .panel .content .node-switch-container.switched ~ .new-node #new-node-gen { pointer-events: all; }
+
+.bottom-panel .panel .content .new-node .event-button .icon { transform: rotate(0deg); }
+.bottom-panel .panel .content .new-node .event-button:hover .icon { transform: rotate(90deg); }
+
+.bottom-panel .panel .content .node-index,
+.bottom-panel .panel .content .next-node { padding-right: 50px; }
+
+.bottom-panel .panel .content .list-name .reset .icon,
+.bottom-panel .panel .content .node-value .reset .icon { transform: rotate(0deg); }
+.bottom-panel .panel .content .list-name .reset:hover .icon,
+.bottom-panel .panel .content .node-value .reset:hover .icon { transform: rotate(360deg); }
+
+.bottom-panel .panel .content .list-name .submit .icon,
+.bottom-panel .panel .content .node-value .submit .icon { width: 21px; height: 21px; transform: translateY(0); }
+.bottom-panel .panel .content .list-name .submit .icon.arrow,
+.bottom-panel .panel .content .node-value .submit .icon.arrow { position: absolute; }
+.bottom-panel .panel .content .list-name .submit:hover .icon.arrow,
+.bottom-panel .panel .content .node-value .submit:hover .icon.arrow { animation: spring .4s ease forwards; }
+
+.bottom-panel .panel .content .delete .node-delete .icon,
+.bottom-panel .panel .content .delete .list-delete .icon { transform: rotate(0deg); }
+.bottom-panel .panel .content .delete .node-delete:hover .icon,
+.bottom-panel .panel .content .delete .list-delete:hover .icon { animation: swing .5s ease forwards; }
+
+
+.bottom-panel .panel.non-interactive .content .component input { pointer-events: none; }
+.bottom-panel .panel.non-interactive .content .component .event-button { opacity: 0; pointer-events: none; max-width: 0px; }
+.bottom-panel .panel.non-interactive .content .component.mutable { color: var(--input-bdc-focus); }
+
+
+
+.bottom-panel #edit-panel .tips {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+    pointer-events: none;
+}
+.bottom-panel #edit-panel .tips-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--input-bdc-focus);
+    transition: color .5s ease;
+}
+.bottom-panel #edit-panel .tips-content {
+    position: absolute;
+    top: 25px;
+    right: -30px;
+    z-index: 5;
+    width: 210px;
+    padding: 10px;
+
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    border: 1px solid var(--base-bdc);
+    box-shadow: var(--flyout-menu-shadow);
+
+    font-family: var(--main-content-font);
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-color);
+    display: none;
+    opacity: 0;
+    transform: translateY(-4px);
+
+    transition: transform .3s ease, opacity .3s ease, background-color .3s ease;
+}
+.bottom-panel #edit-panel .tips:hover .tips-icon {
+    color: var(--panel-color);
+}
+.bottom-panel .panel .content .node-switch-container.switched ~ .tips { pointer-events: all !important; }
